@@ -1,0 +1,11 @@
+{
+  "name": "exercise-counter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve . -l 4173",
+    "test": "node --test",
+    "check": "node --check app.js && node --check core.js && node --check db.js && node --check sw.js"
+  }
+}
