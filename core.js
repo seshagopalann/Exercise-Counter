@@ -57,8 +57,8 @@ export function calculateStats(days) {
   let workouts=days.length, exercises=0, sets=0, reps=0, volume=0, bestE1rm=0;
   const byExercise = {};
   days.forEach(day => day.exercises.forEach(ex => {
-    exercises++; const key=ex.name.toLowerCase(); byExercise[key] ||= {name:ex.name, sessions:0, volume:0, bestWeight:0, bestE1rm:0}; byExercise[key].sessions++;
-    ex.sets.forEach(s => { const r=Number(s.reps)||0,w=Number(s.weight)||0; if(!r)return; sets++;reps+=r;volume+=r*w;byExercise[key].volume+=r*w;byExercise[key].bestWeight=Math.max(byExercise[key].bestWeight,w); if(w&&r<=15){const one=epley(w,r);bestE1rm=Math.max(bestE1rm,one);byExercise[key].bestE1rm=Math.max(byExercise[key].bestE1rm,one);} });
+    exercises++; const key=ex.name.toLowerCase(); byExercise[key] ||= {name:ex.name, sessions:0, volume:0, bestWeight:0, bestReps:0, bestE1rm:0}; byExercise[key].sessions++;
+    ex.sets.forEach(s => { const r=Number(s.reps)||0,w=Number(s.weight)||0; if(!r)return; sets++;reps+=r;volume+=r*w;byExercise[key].volume+=r*w;byExercise[key].bestWeight=Math.max(byExercise[key].bestWeight,w);byExercise[key].bestReps=Math.max(byExercise[key].bestReps,r); if(w&&r<=15){const one=epley(w,r);bestE1rm=Math.max(bestE1rm,one);byExercise[key].bestE1rm=Math.max(byExercise[key].bestE1rm,one);} });
   }));
   return {workouts,exercises,sets,reps,volume,bestE1rm,byExercise:Object.values(byExercise)};
 }

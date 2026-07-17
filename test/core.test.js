@@ -24,6 +24,7 @@ test('stats include only recorded working sets', () => {
   assert.equal(stats.reps,15);
   assert.equal(stats.volume,1000);
   assert.equal(stats.byExercise[0].bestWeight,100);
+  assert.equal(stats.byExercise[0].bestReps,10);
 });
 
 test('Markdown export is chronological, explicit, and LLM readable', () => {

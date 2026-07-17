@@ -7,10 +7,13 @@ LiftLog is a private, offline-first exercise logger designed for iPhone. It is a
 - Installs to the iPhone Home Screen and works after connectivity is lost
 - Saves every change locally in IndexedDB
 - Imports exact-date workout plans from CSV
+- Edits, reschedules, or deletes individual open workout days
+- Deletes individual exercises or clears an entire open plan with confirmation
 - Records reps, weight, and optional RPE for each set
+- Loads previous working weights for an exercise to make progressive overload easier without copying completed reps
 - Excludes exercises that are not explicitly marked done
 - Permanently locks a day after final confirmation
-- Provides immutable history, per-exercise goals, and progress statistics
+- Provides immutable history, editable per-exercise goals, and progress statistics
 - Exports finished training logs as LLM-friendly Markdown
 - Creates and restores complete JSON backups
 
@@ -79,3 +82,7 @@ git push -u origin main
 ## Important storage behavior
 
 Workout data stays only on the iPhone and is not synchronized. Clearing browser/site data, removing web-app data, or losing the phone can remove it. Make periodic JSON backups from Settings. A successful initial online load is required before the app can open offline.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release details.
